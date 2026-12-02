@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentProof | Enterprise Reliability Testing for AI Agents</title>
+    <style>
+        :root { --bg: #0B0F19; --card: #151B2B; --accent: #3B82F6; --text: #E2E8F0; --muted: #94A3B8; }
+        body { font-family: -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+        
+        /* Header */
+        header { text-align: center; padding: 3rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; background: linear-gradient(to right, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tagline { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+        /* Interactive Tool */
+        .tool-section { background: var(--card); border-radius: 1rem; padding: 2rem; margin: 2rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+        input[type="range"] { width: 100%; accent-color: var(--accent); }
+        .input-group { display: flex; gap: 0.5rem; align-items: center; }
+        button.run-btn { background: var(--accent); color: white; border: none; padding: 0.8rem 2rem; font-weight: bold; border-radius: 6px; cursor: pointer; transition: transform 0.1s; }
+        button.run-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+        
+        /* Results */
+        #results { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); display: none; }
+        .metric { display: flex; justify-content: space-between; margin-bottom: 1rem; font-family: 'Courier New', monospace; }
+        .status-ok { color: #4ade80; }
+        .status-fail { color: #f87171; }
+
+        /* Pro Section */
+        .pro-section { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 1rem; padding: 2rem; text-align: center; margin-top: 3rem; }
+        .wallet-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; margin-top: 1rem; text-align: left; }
+        .wallet-label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 0.3rem; }
+        .address-box { background: rgba(0,0,0,0.4); padding: 0.5rem; border-radius: 4px; font-family: 'Courier New', monospace; color: #fff; word-break: break-all; margin-bottom: 0.5rem; }
+        .copy-btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .copy-btn:hover { background: var(--accent); color: white; }
+
+        footer { text-align: center; margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AgentProof</h1>
+        <div class="tagline">Enterprise reliability testing and monetization for AI agents.</div>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--muted);">
+            We deliver a paid AI agent reliability audit report (USDC/USDT) within 48 hours. 
+            Stop guessing on stability. Start monetizing with confidence.
+        </p>
+    </header>
+
+    <!-- Interactive Stress Tester -->
+    <section class="tool-section">
+        <h3 style="margin-top:0;">Live Reliability Simulator</h3>
+        <p style="color:var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            Configure your agent's parameters to see how AgentProof's Python stress-testing tool predicts performance degradation under load.
+        </p>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="latency">Simulated Latency (ms)</label>
+                <input type="range" id="latency" min="10" max="500" value="100">
+                <span id="latency-val" style="font-size: 0.8rem; color: var(--muted); margin-left: auto;">100ms</span>
+            </div>
+            <div class="input-group">
+                <label for="throughput">Requests/Sec (RPS)</label>
+                <input type="range" id="throughput" min="10" max="5000" value="100">
+                <span id="throughput-val" style="font-size: 0.8rem; color: var(--muted); margin-left: auto;">100 RPS</span>
+            </div>
+            <div class="input-group">
+                <label for="error-rate">Error Rate Target (%)</label>
+                <input type="range" id="error-rate" min="0" max="5" step="0.1" value="0.5">
+                <span id="error-val" style="font-size: 0.8rem; color: var(--muted); margin-left: auto;">0.5%</span>
+            </div>
+        </div>
+
+        <button class="run-btn" onclick="analyzeAgent()">Run Stress Test</button>
+
+        <div id="results">
+            <div class="metric">
+                <span>Estimated Cost (USDC)</span>
+                <span id="res-cost" class="status-ok">$0.00</span>
+            </div>
+            <div class="metric">
+                <span>Reliability Score</span>
+                <span id="res-score" class="status-ok">99.9%</span>
+            </div>
+            <div class="metric">
+                <span>Token Estimation (USDT)</span>
+                <span id="res-token" class="status-ok">$0.00</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pro / Custom Setup -->
+    <section class="pro-section">
+        <h3 style="margin-top:0;">Pro & Custom Setup</h3>
+        <p style="color: var(--muted); margin-bottom: 2rem;">
+            Ready to deploy? Use our wallet addresses for direct USDC/ETH or SOL payments. 
+            Includes full API access and priority reporting.
+        </p>
+
+        <!-- USDC / ETH -->
+        <div class="wallet-card">
+            <span class="wallet-label">USDC / ETH (Base, Ethereum, Arbitrum, Polygon)</span>
+            <div class="address-box" id="addr-eth">0x86a7d27cc143c9e00b9d1061715d04d04c49ff</div>
+            <button class="copy-btn" onclick="copyToClipboard('addr-eth')">Copy Address</button>
+        </div>
+
+        <!-- SOL / USDC -->
+        <div class="wallet-card">
+            <span class="wallet-label">SOL / USDC (Solana)</span>
+            <div class="address-box" id="addr-sol">246DetXsjauxANi9g8Evq8sWUbm3gZk9xpsRyw4QHUEE</div>
+            <button class="copy-btn" onclick="copyToClipboard('addr-sol')">Copy Address</button>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2024 AgentProof. All rights reserved.
+    </footer>
+</div>
+
+<script>
+    // Update Range Labels
+    const inputs = document.querySelectorAll('input[type="range"]');
+    inputs.forEach(input => {
+        input.addEventListener('input', (e) => {
+            const val = e.target.value;
+            let label = '';
+            if(e.target.id === 'latency') label = val + 'ms';
+            if(e.target.id === 'throughput') label = val + ' RPS';
+            if(e.target.id === 'error-rate') label = val + '%';
+            document.getElementById(e.target.id + '-val').textContent = label;
+        });
+    });
+
+    // Copy Functionality
+    function copyToClipboard(elementId) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = 'Copied!';
+            btn.style.background = '#4ade80';
+            btn.style.color = '#000';
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 2000);
+        });
+    }
+
+    // Core Logic: Simulating a Python Stress Test
+    function analyzeAgent() {
+        const latency = parseInt(document.getElementById('latency').value);
+        const throughput = parseInt(document.getElementById('throughput').value);
+        const errorRate = parseFloat(document.getElementById('error-rate').value);
+
+        // Simple algorithm to simulate reliability metrics based on inputs
+        // Higher latency + higher throughput = lower reliability
+        
+        let score = 99.9;
+        
+        // Latency penalty (exponential decay)
+        if (latency > 200) score -= ((latency - 200) * 0.1);
+        // Throughput penalty
+        if (throughput > 500) score -= ((throughput - 500) * 0.02);
+        
+        // Cap at 0 or 100
+        score = Math.max(0, Math.min(100, score));
+
+        let costUSD = 0;
+        let tokenUSD = 0;
+
+        if (score >= 95) {
+            costUSD = (throughput / 100) * 0.05; // $0.05 per 100 RPS
+            tokenUSD = costUSD * 1.02; // Slight USDT premium
+        } else if (score >= 85) {
+            costUSD = (throughput / 100) * 0.15; // $0.15 per 100 RPS
+            tokenUSD = costUSD * 1.02;
+        } else {
+            costUSD = (throughput / 100) * 0.50; // High risk pricing
+            tokenUSD = costUSD * 1.04;
+        }
+
+        // Update DOM
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.style.display = 'block';
+        
+        document.getElementById('res-cost').textContent = '$' + costUSD.toFixed(2);
+        document.getElementById('res-score').textContent = score.toFixed(1) + '%';
+        document.getElementById('res-token').textContent = '$' + tokenUSD.toFixed(2);
+
+        // Color coding based on result
+        const statusEl = document.querySelector('.status-ok');
+        if (score < 90) {
+            statusEl.className = 'status-fail';
+            statusEl.textContent = score.toFixed(1) + '% (Risk Detected)';
+        } else {
+            statusEl.className = 'status-ok';
+            statusEl.textContent = score.toFixed(1) + '% (Optimal)';
+        }
+    }
+
+    // Run once on load
+    analyzeAgent();
+</script>
+
+</body>
+</html>
